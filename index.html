@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prezentare — Site pentru afacerea ta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold2: #E8C97A;
+  --dark: #0E0C0A;
+  --dark2: #1A1712;
+  --dark3: #252018;
+  --cream: #F5F0E8;
+  --muted: #8A7A5E;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+  font-family: var(--sans);
+  background: var(--dark);
+  color: var(--cream);
+  overflow-x: hidden;
+  cursor: default;
+  }
+
+/* SLIDE SYSTEM */
+.slide {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+position: relative;
+overflow: hidden;
+padding: 80px 64px;
+}
+
+/* NOISE TEXTURE */
+.slide::before {
+content: "";
+position: absolute;
+inset: 0;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns=‘http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23n)’ opacity=‘0.03’/%3E%3C/svg%3E");
+pointer-events: none;
+z-index: 0;
+}
+
+/* SLIDE COUNTER */
+.slide-num {
+position: absolute;
+bottom: 32px; right: 48px;
+font-family: var(--serif);
+font-size: 11px;
+font-style: italic;
+color: var(--muted);
+letter-spacing: 0.1em;
+z-index: 10;
+}
+
+/* DIVIDER LINE */
+.gold-line {
+width: 48px; height: 1px;
+background: var(--gold);
+margin: 24px 0;
+}
+
+.gold-line.center { margin: 24px auto; }
+
+/* LABEL */
+.label {
+font-family: var(--sans);
+font-size: 10px;
+font-weight: 500;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 16px;
+}
+
+/* ==================== SLIDE 1 — COVER ==================== */
+#s1 {
+background: var(--dark);
+align-items: center;
+text-align: center;
+}
+#s1 .bg-circle {
+position: absolute;
+width: 700px; height: 700px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+left: 50%; top: 50%;
+transform: translate(-50%, -50%);
+pointer-events: none;
+}
+#s1 .bg-ring {
+position: absolute;
+width: 500px; height: 500px;
+border-radius: 50%;
+border: 1px solid rgba(201,168,76,0.12);
+left: 50%; top: 50%;
+transform: translate(-50%, -50%);
+animation: pulse 4s ease-in-out infinite;
+}
+#s1 .bg-ring2 {
+position: absolute;
+width: 650px; height: 650px;
+border-radius: 50%;
+border: 1px solid rgba(201,168,76,0.06);
+left: 50%; top: 50%;
+transform: translate(-50%, -50%);
+animation: pulse 4s ease-in-out 1s infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+50% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+}
+#s1 .pretitle {
+font-family: var(--sans);
+font-size: 10px;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 32px;
+position: relative; z-index: 2;
+opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+}
+#s1 h1 {
+font-family: var(--serif);
+font-size: clamp(52px, 7vw, 96px);
+font-weight: 300;
+line-height: 1;
+color: var(--cream);
+position: relative; z-index: 2;
+opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+}
+#s1 h1 em {
+font-style: italic;
+color: var(--gold);
+display: block;
+}
+#s1 .subtitle {
+font-family: var(--sans);
+font-size: 14px;
+font-weight: 300;
+color: var(--muted);
+margin-top: 28px;
+letter-spacing: 0.04em;
+position: relative; z-index: 2;
+opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+}
+#s1 .scroll-hint {
+position: absolute;
+bottom: 40px; left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+z-index: 2;
+opacity: 0; animation: fadeIn 1s 1.5s forwards;
+}
+#s1 .scroll-hint span {
+font-size: 9px;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(--muted);
+}
+#s1 .scroll-line {
+width: 1px; height: 48px;
+background: linear-gradient(to bottom, var(--gold), transparent);
+animation: scrollAnim 2s 2s infinite;
+}
+@keyframes scrollAnim {
+0% { transform: scaleY(0); transform-origin: top; }
+50% { transform: scaleY(1); transform-origin: top; }
+51% { transform: scaleY(1); transform-origin: bottom; }
+100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ==================== SLIDE 2 — PROBLEM ==================== */
+#s2 { background: var(--dark2); }
+#s2 .content { position: relative; z-index: 2; max-width: 900px; }
+#s2 h2 {
+font-family: var(--serif);
+font-size: clamp(40px, 5vw, 72px);
+font-weight: 300;
+line-height: 1.05;
+color: var(--cream);
+margin-bottom: 48px;
+}
+#s2 h2 em { font-style: italic; color: var(--gold); }
+.stat-row {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+margin-top: 56px;
+}
+.stat-card {
+background: rgba(201,168,76,0.04);
+border: 1px solid rgba(201,168,76,0.1);
+padding: 40px 32px;
+position: relative;
+overflow: hidden;
+transition: background 0.3s;
+}
+.stat-card:hover { background: rgba(201,168,76,0.08); }
+.stat-card::after {
+content: "";
+position: absolute;
+bottom: 0; left: 0;
+width: 0; height: 1px;
+background: var(--gold);
+transition: width 0.4s;
+}
+.stat-card:hover::after { width: 100%; }
+.stat-num {
+font-family: var(--serif);
+font-size: 56px;
+font-weight: 300;
+color: var(--gold);
+line-height: 1;
+margin-bottom: 12px;
+}
+.stat-text {
+font-size: 13px;
+font-weight: 300;
+color: var(--muted);
+line-height: 1.7;
+}
+
+/* ==================== SLIDE 3 — SOLUTION ==================== */
+#s3 { background: var(--dark); }
+#s3 .content { position: relative; z-index: 2; }
+#s3 .deco {
+position: absolute;
+right: -100px; top: 50%;
+transform: translateY(-50%);
+width: 500px; height: 500px;
+border: 1px solid rgba(201,168,76,0.08);
+border-radius: 50%;
+pointer-events: none;
+}
+#s3 h2 {
+font-family: var(--serif);
+font-size: clamp(38px, 4.5vw, 68px);
+font-weight: 300;
+line-height: 1.05;
+color: var(--cream);
+max-width: 640px;
+margin-bottom: 52px;
+}
+#s3 h2 em { font-style: italic; color: var(--gold); }
+.steps {
+display: flex;
+flex-direction: column;
+gap: 0;
+max-width: 620px;
+}
+.step {
+display: grid;
+grid-template-columns: 64px 1fr;
+gap: 24px;
+padding: 28px 0;
+border-bottom: 1px solid rgba(201,168,76,0.08);
+align-items: start;
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+font-family: var(--serif);
+font-size: 32px;
+font-weight: 300;
+font-style: italic;
+color: rgba(201,168,76,0.3);
+line-height: 1;
+padding-top: 4px;
+}
+.step-title {
+font-family: var(--serif);
+font-size: 22px;
+font-weight: 400;
+color: var(--cream);
+margin-bottom: 6px;
+}
+.step-desc {
+font-size: 13px;
+font-weight: 300;
+color: var(--muted);
+line-height: 1.75;
+}
+.step-time {
+display: inline-block;
+margin-top: 8px;
+font-size: 10px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--gold);
+border: 1px solid rgba(201,168,76,0.3);
+padding: 3px 10px;
+}
+
+/* ==================== SLIDE 4 — DEMO ==================== */
+#s4 { background: var(--dark2); }
+#s4 .content { position: relative; z-index: 2; width: 100%; }
+#s4 h2 {
+font-family: var(--serif);
+font-size: clamp(36px, 4vw, 60px);
+font-weight: 300;
+color: var(--cream);
+margin-bottom: 8px;
+}
+#s4 h2 em { font-style: italic; color: var(--gold); }
+#s4 .sub {
+font-size: 13px;
+color: var(--muted);
+margin-bottom: 48px;
+font-weight: 300;
+}
+.browser-mock {
+background: var(--dark3);
+border: 1px solid rgba(201,168,76,0.12);
+border-radius: 4px;
+overflow: hidden;
+max-width: 800px;
+}
+.browser-bar {
+background: rgba(255,255,255,0.03);
+padding: 12px 16px;
+display: flex;
+align-items: center;
+gap: 12px;
+border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.dots { display: flex; gap: 6px; }
+.dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+}
+.dot.r { background: rgba(255,80,80,0.5); }
+.dot.y { background: rgba(255,180,0,0.5); }
+.dot.g { background: rgba(40,200,80,0.5); }
+.url-bar {
+flex: 1;
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(255,255,255,0.06);
+border-radius: 3px;
+padding: 5px 12px;
+font-size: 11px;
+color: var(--muted);
+letter-spacing: 0.02em;
+}
+.browser-content {
+padding: 0;
+position: relative;
+}
+.site-preview {
+width: 100%;
+background: #F5F0E8;
+min-height: 280px;
+position: relative;
+overflow: hidden;
+}
+.preview-nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 16px 32px;
+background: rgba(253,250,245,0.95);
+border-bottom: 1px solid rgba(212,197,176,0.4);
+}
+.preview-logo {
+font-family: var(--serif);
+font-size: 16px;
+font-weight: 300;
+color: #3A2E26;
+letter-spacing: 0.1em;
+}
+.preview-links {
+display: flex;
+gap: 20px;
+}
+.preview-link {
+font-size: 8px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: #8A7A6E;
+}
+.preview-btn {
+background: #3A2E26;
+color: #F5F0E8;
+padding: 6px 14px;
+font-size: 8px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+.preview-hero {
+padding: 40px 32px;
+background: #F5F0E8;
+}
+.preview-hero-tag {
+font-size: 8px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: #7A8C7E;
+margin-bottom: 12px;
+}
+.preview-h1 {
+font-family: var(--serif);
+font-size: 36px;
+font-weight: 300;
+line-height: 0.95;
+color: #3A2E26;
+margin-bottom: 16px;
+}
+.preview-h1 em { font-style: italic; color: #6B5744; }
+.preview-p {
+font-size: 10px;
+color: #8A7A6E;
+line-height: 1.7;
+max-width: 260px;
+margin-bottom: 20px;
+font-weight: 300;
+}
+.preview-btns { display: flex; gap: 12px; }
+.preview-btn2 {
+background: #3A2E26;
+color: #F5F0E8;
+padding: 8px 20px;
+font-size: 8px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+.preview-btn3 {
+border: 1px solid rgba(58,46,38,0.3);
+color: #3A2E26;
+padding: 8px 20px;
+font-size: 8px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+background: transparent;
+}
+.site-tag {
+position: absolute;
+top: 12px; right: 12px;
+background: var(--gold);
+color: var(--dark);
+font-size: 9px;
+font-weight: 500;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 4px 10px;
+}
+
+/* ==================== SLIDE 5 — ВКЛЮЧЕНО ==================== */
+#s5 { background: var(--dark); }
+#s5 h2 {
+font-family: var(--serif);
+font-size: clamp(36px, 4vw, 60px);
+font-weight: 300;
+color: var(--cream);
+margin-bottom: 52px;
+position: relative; z-index: 2;
+}
+#s5 h2 em { font-style: italic; color: var(--gold); }
+.features-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+position: relative; z-index: 2;
+}
+.feature {
+background: rgba(255,255,255,0.02);
+border: 1px solid rgba(201,168,76,0.08);
+padding: 36px 28px;
+transition: background 0.3s, border-color 0.3s;
+}
+.feature:hover {
+background: rgba(201,168,76,0.05);
+border-color: rgba(201,168,76,0.2);
+}
+.feature-icon {
+font-size: 24px;
+margin-bottom: 16px;
+display: block;
+}
+.feature-title {
+font-family: var(--serif);
+font-size: 20px;
+font-weight: 400;
+color: var(--cream);
+margin-bottom: 10px;
+}
+.feature-desc {
+font-size: 12px;
+font-weight: 300;
+color: var(--muted);
+line-height: 1.75;
+}
+.feature-tag {
+display: inline-block;
+margin-top: 14px;
+font-size: 9px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--gold);
+}
+
+/* ==================== SLIDE 6 — ЦЕНА ==================== */
+#s6 { background: var(--dark2); }
+#s6 .content { position: relative; z-index: 2; }
+#s6 h2 {
+font-family: var(--serif);
+font-size: clamp(36px, 4vw, 60px);
+font-weight: 300;
+color: var(--cream);
+margin-bottom: 8px;
+}
+#s6 h2 em { font-style: italic; color: var(--gold); }
+#s6 .sub { font-size: 13px; color: var(--muted); margin-bottom: 52px; font-weight: 300; }
+.pricing {
+display: grid;
+grid-template-columns: 1fr 1.3fr 1fr;
+gap: 2px;
+max-width: 820px;
+}
+.price-card {
+background: rgba(255,255,255,0.02);
+border: 1px solid rgba(201,168,76,0.1);
+padding: 40px 32px;
+position: relative;
+transition: background 0.3s;
+}
+.price-card.featured {
+background: rgba(201,168,76,0.06);
+border-color: rgba(201,168,76,0.35);
+}
+.price-tag {
+position: absolute;
+top: -1px; left: 50%;
+transform: translateX(-50%);
+background: var(--gold);
+color: var(--dark);
+font-size: 9px;
+font-weight: 500;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 4px 14px;
+white-space: nowrap;
+}
+.price-name {
+font-family: var(--sans);
+font-size: 10px;
+font-weight: 500;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 20px;
+}
+.price-num {
+font-family: var(--serif);
+font-size: 52px;
+font-weight: 300;
+color: var(--cream);
+line-height: 1;
+}
+.price-period {
+font-size: 12px;
+color: var(--muted);
+margin-bottom: 28px;
+font-weight: 300;
+}
+.price-save {
+display: inline-block;
+background: rgba(201,168,76,0.15);
+color: var(--gold);
+font-size: 10px;
+font-weight: 500;
+letter-spacing: 0.1em;
+padding: 4px 12px;
+margin-bottom: 28px;
+border: 1px solid rgba(201,168,76,0.2);
+}
+.price-items {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.price-items li {
+font-size: 12px;
+font-weight: 300;
+color: var(--muted);
+display: flex;
+align-items: center;
+gap: 10px;
+line-height: 1.5;
+}
+.price-items li::before {
+content: "";
+width: 16px; height: 1px;
+background: var(--gold);
+flex-shrink: 0;
+opacity: 0.5;
+}
+
+/* ==================== SLIDE 7 — КЕЙС ==================== */
+#s7 { background: var(--dark); }
+#s7 .content { position: relative; z-index: 2; }
+#s7 h2 {
+font-family: var(--serif);
+font-size: clamp(36px, 4vw, 60px);
+font-weight: 300;
+color: var(--cream);
+margin-bottom: 48px;
+}
+#s7 h2 em { font-style: italic; color: var(--gold); }
+.case-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+}
+.case-left {
+background: rgba(201,168,76,0.04);
+border: 1px solid rgba(201,168,76,0.1);
+padding: 48px 40px;
+}
+.case-right {
+background: rgba(255,255,255,0.02);
+border: 1px solid rgba(255,255,255,0.05);
+padding: 48px 40px;
+}
+.case-title {
+font-family: var(--serif);
+font-size: 28px;
+font-weight: 400;
+color: var(--cream);
+margin-bottom: 8px;
+}
+.case-sub {
+font-size: 11px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 28px;
+font-weight: 400;
+}
+.case-quote {
+font-family: var(--serif);
+font-size: 18px;
+font-style: italic;
+font-weight: 300;
+color: rgba(245,240,232,0.7);
+line-height: 1.65;
+border-left: 2px solid var(--gold);
+padding-left: 20px;
+margin: 28px 0;
+}
+.case-url {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+font-size: 12px;
+color: var(--gold);
+letter-spacing: 0.06em;
+margin-top: 16px;
+opacity: 0.8;
+transition: opacity 0.2s;
+text-decoration: none !important;
+}
+.case-url:hover { opacity: 1; }
+.case-metrics {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+.metric {
+padding: 20px 0;
+border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.metric:last-child { border-bottom: none; }
+.metric-num {
+font-family: var(--serif);
+font-size: 40px;
+font-weight: 300;
+color: var(--gold);
+line-height: 1;
+margin-bottom: 4px;
+}
+.metric-label {
+font-size: 12px;
+font-weight: 300;
+color: var(--muted);
+}
+
+/* ==================== SLIDE 8 — CTA ==================== */
+#s8 {
+background: var(--dark2);
+align-items: center;
+text-align: center;
+}
+#s8 .deco-circle {
+position: absolute;
+width: 600px; height: 600px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+left: 50%; top: 50%;
+transform: translate(-50%, -50%);
+pointer-events: none;
+}
+#s8 .content { position: relative; z-index: 2; }
+#s8 h2 {
+font-family: var(--serif);
+font-size: clamp(44px, 6vw, 88px);
+font-weight: 300;
+line-height: 1;
+color: var(--cream);
+margin-bottom: 24px;
+}
+#s8 h2 em { font-style: italic; color: var(--gold); }
+#s8 .sub {
+font-size: 14px;
+font-weight: 300;
+color: var(--muted);
+max-width: 480px;
+margin: 0 auto 48px;
+line-height: 1.8;
+}
+#s8 .cta-box {
+display: inline-flex;
+flex-direction: column;
+align-items: center;
+gap: 16px;
+background: rgba(201,168,76,0.06);
+border: 1px solid rgba(201,168,76,0.25);
+padding: 40px 64px;
+}
+#s8 .cta-price {
+font-family: var(--serif);
+font-size: 64px;
+font-weight: 300;
+color: var(--cream);
+line-height: 1;
+}
+#s8 .cta-price span {
+font-size: 22px;
+color: var(--gold);
+}
+#s8 .cta-note {
+font-size: 11px;
+color: var(--muted);
+letter-spacing: 0.08em;
+}
+#s8 .cta-or {
+font-size: 12px;
+color: var(--muted);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+#s8 .cta-offer {
+background: var(--gold);
+color: var(--dark);
+padding: 14px 40px;
+font-family: var(--sans);
+font-size: 11px;
+font-weight: 500;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+cursor: pointer;
+border: none;
+transition: opacity 0.2s, transform 0.2s;
+}
+#s8 .cta-offer:hover { opacity: 0.85; transform: translateY(-2px); }
+#s8 .cta-3mo {
+font-size: 13px;
+color: var(--cream);
+font-weight: 300;
+}
+#s8 .cta-3mo strong {
+color: var(--gold);
+font-weight: 400;
+font-family: var(--serif);
+font-size: 18px;
+}
+
+/* LANG SWITCHER */
+.lang-switcher {
+position: fixed;
+top: 24px; right: 24px;
+z-index: 200;
+display: flex;
+gap: 2px;
+background: rgba(14,12,10,0.7);
+border: 1px solid rgba(201,168,76,0.2);
+backdrop-filter: blur(12px);
+padding: 4px;
+}
+.lang-btn {
+padding: 6px 14px;
+font-family: var(--sans);
+font-size: 10px;
+font-weight: 500;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--muted);
+background: none;
+border: none;
+cursor: pointer;
+transition: all 0.2s;
+}
+.lang-btn.active {
+background: var(--gold);
+color: var(--dark);
+}
+.lang-btn:hover:not(.active) { color: var(--cream); }
+
+/* WHATSAPP FLOAT */
+.wa-float {
+position: fixed;
+bottom: 32px; left: 32px;
+z-index: 200;
+display: flex;
+align-items: center;
+gap: 10px;
+background: #25D366;
+color: #fff !important;
+text-decoration: none !important;
+padding: 12px 20px 12px 14px;
+border-radius: 2px;
+font-family: var(--sans);
+font-size: 12px;
+font-weight: 500;
+letter-spacing: 0.06em;
+box-shadow: 0 4px 24px rgba(37,211,102,0.3);
+transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-float:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+}
+.wa-float svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+/* NAV DOTS */
+.nav-dots {
+position: fixed;
+right: 24px; top: 50%;
+transform: translateY(-50%);
+display: flex;
+flex-direction: column;
+gap: 10px;
+z-index: 100;
+}
+.nav-dot {
+width: 6px; height: 6px;
+border-radius: 50%;
+background: rgba(201,168,76,0.25);
+cursor: pointer;
+transition: all 0.3s;
+border: none;
+}
+.nav-dot.active { background: var(--gold); transform: scale(1.4); }
+.nav-dot:hover { background: rgba(201,168,76,0.6); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* REVEAL ON SCROLL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+.reveal-d5 { transition-delay: 0.5s; }
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+.slide { padding: 60px 28px; }
+.stat-row { grid-template-columns: 1fr; }
+.features-grid { grid-template-columns: 1fr; }
+.pricing { grid-template-columns: 1fr; max-width: 100%; }
+.case-grid { grid-template-columns: 1fr; }
+.nav-dots { display: none; }
+.preview-links { display: none; }
+}
+
+
+/* BLACK READABILITY OVERRIDE */
+:root{--gold:#C9A84C;--gold2:#E8C97A;--dark:#050505;--dark2:#0B0B0C;--dark3:#121214;--cream:#F7F1E6;--muted:#B8AB91;}
+body{background:#050505!important;color:#F7F1E6!important;}
+.slide{background:#050505!important;}
+#s1,#s3,#s5,#s7{background:#050505!important;}
+#s2,#s4,#s6,#s8{background:#0B0B0C!important;}
+.stat-card,.feature,.price-card,.case-left,.case-right,.browser-mock,#s8 .cta-box{background:rgba(255,255,255,.035)!important;border-color:rgba(201,168,76,.18)!important;}
+h1,h2,.step-title,.feature-title,.price-num,.case-title,.metric-num,#s8 .cta-price{color:#F7F1E6!important;}
+p,.subtitle,.sub,.stat-text,.step-desc,.feature-desc,.price-period,.price-items li,.case-left p,.metric-label,#s8 .sub,#s8 .cta-note{color:#B8AB91!important;}
+.label,.gold-line,.step-time,.price-name,.price-save,.case-sub,.case-url,#s1 .pretitle{color:#C9A84C!important;}
+.lang-switcher{background:rgba(5,5,5,.84)!important;border-color:rgba(201,168,76,.28)!important;}
+.nav-dot{background:rgba(201,168,76,.28)!important}.nav-dot.active{background:#C9A84C!important;}
+
+</style>
+
+</head>
+<body>
+
+<!-- LANG SWITCHER -->
+
+<div class="lang-switcher">
+  <button class="lang-btn active" onclick="setLang('ro')">RO</button>
+  <button class="lang-btn" onclick="setLang('ru')">RU</button>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+
+<a href="https://wa.me/37378694454" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <span data-i18n="wa_btn">Напишите нам</span>
+</a>
+
+<!-- NAV DOTS -->
+
+<nav class="nav-dots" id="navDots">
+  <button class="nav-dot active" onclick="scrollTo(0)"></button>
+  <button class="nav-dot" onclick="scrollTo(1)"></button>
+  <button class="nav-dot" onclick="scrollTo(2)"></button>
+  <button class="nav-dot" onclick="scrollTo(3)"></button>
+  <button class="nav-dot" onclick="scrollTo(4)"></button>
+  <button class="nav-dot" onclick="scrollTo(5)"></button>
+  <button class="nav-dot" onclick="scrollTo(6)"></button>
+  <button class="nav-dot" onclick="scrollTo(7)"></button>
+</nav>
+
+<!-- SLIDE 1 — COVER -->
+
+<section class="slide" id="s1">
+  <div class="bg-circle"></div>
+  <div class="bg-ring"></div>
+  <div class="bg-ring2"></div>
+  <p class="pretitle">Propunere de colaborare</p>
+  <h1>Site-ul care<br><em>vinde pentru tine</em></h1>
+  <p class="subtitle">Prezentare pentru proprietarii de afaceri din Chișinău</p>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="slide-num">01 / 08</div>
+</section>
+
+<!-- SLIDE 2 — PROBLEMA -->
+
+<section class="slide" id="s2">
+  <div class="content">
+    <p class="label reveal">Realitatea pietei</p>
+    <h2 class="reveal reveal-d1">Clienții tăi te <em>caută online.</em><br>Dar nu te găsesc.</h2>
+    <div class="stat-row">
+      <div class="stat-card reveal reveal-d2">
+        <div class="stat-num">78%</div>
+        <div class="stat-text">din clienți caută un business online înainte de a-l vizita personal</div>
+      </div>
+      <div class="stat-card reveal reveal-d3">
+        <div class="stat-num">3 sec</div>
+        <div class="stat-text">atât durează până clientul decide dacă rămâne pe site sau pleacă la concurent</div>
+      </div>
+      <div class="stat-card reveal reveal-d4">
+        <div class="stat-num">60%</div>
+        <div class="stat-text">din afacerile mici din Moldova nu au un site propriu în 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">02 / 08</div>
+</section>
+
+<!-- SLIDE 3 — SOLUȚIE -->
+
+<section class="slide" id="s3">
+  <div class="deco"></div>
+  <div class="content">
+    <p class="label reveal">Cum funcționează</p>
+    <h2 class="reveal reveal-d1">Site-ul tău gata<br>în <em>24 de ore</em></h2>
+    <div class="steps">
+      <div class="step reveal reveal-d2">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Îmi trimiți datele</div>
+          <div class="step-desc">Numele, adresa, telefonul, serviciile și prețurile. Opțional — logo și fotografii.</div>
+          <span class="step-time">5 minute</span>
+        </div>
+      </div>
+      <div class="step reveal reveal-d3">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Eu creez site-ul</div>
+          <div class="step-desc">Design premium, două limbi (RO + RU), formular de rezervare, WhatsApp, Google Maps.</div>
+          <span class="step-time">Până a doua zi</span>
+        </div>
+      </div>
+      <div class="step reveal reveal-d4">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Ești live</div>
+          <div class="step-desc">Primești link-ul site-ului. Clienții te găsesc în Google. Tu primești cereri noi.</div>
+          <span class="step-time">Imediat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 08</div>
+</section>
+
+<!-- SLIDE 4 — DEMO -->
+
+<section class="slide" id="s4">
+  <div class="content">
+    <p class="label reveal">Exemplu real</p>
+    <h2 class="reveal reveal-d1">Așa arată <em>site-ul tău</em></h2>
+    <p class="sub reveal reveal-d1">Design premium, mobil-friendly, două limbi — gata în 24 ore</p>
+    <a href="https://magnificent-torrone-5ad802.netlify.app" target="_blank" class="reveal reveal-d2" style="display:inline-flex;align-items:center;gap:12px;margin-top:8px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);padding:18px 32px;color:var(--gold)!important;text-decoration:none!important;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:0.08em;transition:background 0.2s" onmouseover="this.style.background='rgba(201,168,76,0.15)'" onmouseout="this.style.background='rgba(201,168,76,0.08)'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <span data-i18n="s7_link">Vezi site-ul live →</span>
+    </a>
+  </div>
+  <div class="slide-num">04 / 08</div>
+</section>
+
+<!-- SLIDE 5 — CE INCLUDE -->
+
+<section class="slide" id="s5">
+  <p class="label reveal">Tot ce primești</p>
+  <h2 class="reveal reveal-d1">Inclus în <em>fiecare plan</em></h2>
+  <div class="features-grid">
+    <div class="feature reveal reveal-d2">
+      <span class="feature-icon">◈</span>
+      <div class="feature-title">Design Premium</div>
+      <div class="feature-desc">Site elegant, modern, care inspiră încredere. Adaptat pentru telefonul mobil.</div>
+      <span class="feature-tag">Impresie imediată</span>
+    </div>
+    <div class="feature reveal reveal-d3">
+      <span class="feature-icon">◈</span>
+      <div class="feature-title">Două Limbi</div>
+      <div class="feature-desc">Română și rusă cu un singur click. Ajungi la toți clienții din Moldova.</div>
+      <span class="feature-tag">RO + RU</span>
+    </div>
+    <div class="feature reveal reveal-d4">
+      <span class="feature-icon">◈</span>
+      <div class="feature-title">Formular de Contact</div>
+      <div class="feature-desc">Clienții îți trimit cereri direct de pe site. Tu primești notificări instant.</div>
+      <span class="feature-tag">Cereri noi</span>
+    </div>
+    <div class="feature reveal reveal-d2">
+      <span class="feature-icon">◈</span>
+      <div class="feature-title">WhatsApp & Social</div>
+      <div class="feature-desc">Buton WhatsApp, Instagram, Facebook. Clientul te contactează cu un tap.</div>
+      <span class="feature-tag">Contact direct</span>
+    </div>
+    <div class="feature reveal reveal-d3">
+      <span class="feature-icon">◈</span>
+      <div class="feature-title">Suport & Modificări</div>
+      <div class="feature-desc">Schimbi telefonul, prețul sau serviciile? Scrii un mesaj — fac în aceeași zi.</div>
+      <span class="feature-tag">Fără bătăi de cap</span>
+    </div>
+    <div class="feature reveal reveal-d4">
+      <span class="feature-icon">◈</span>
+      <div class="feature-title">Hosting Inclus</div>
+      <div class="feature-desc">Domeniu, hosting, SSL (lacăt verde) — totul inclus. Zero costuri ascunse.</div>
+      <span class="feature-tag">Tot inclus</span>
+    </div>
+  </div>
+  <div class="slide-num">05 / 08</div>
+</section>
+
+<!-- SLIDE 6 — PREȚ -->
+
+<section class="slide" id="s6">
+  <div class="content">
+    <p class="label reveal">Investiție</p>
+    <h2 class="reveal reveal-d1">Prețuri <em>clare și fixe</em></h2>
+    <p class="sub reveal reveal-d1">Fără surprize. Fără costuri ascunse.</p>
+    <div class="pricing">
+      <div class="price-card reveal reveal-d2">
+        <div class="price-name">Lunar</div>
+        <div class="price-num">€22</div>
+        <div class="price-period">/lună</div>
+        <ul class="price-items">
+          <li>Site complet 1 pagină</li>
+          <li>RO + RU</li>
+          <li>WhatsApp & social</li>
+          <li>Suport inclus</li>
+        </ul>
+      </div>
+      <div class="price-card featured reveal reveal-d3">
+        <div class="price-tag">Cel mai ales</div>
+        <div class="price-name">3 Luni</div>
+        <div class="price-num">€55</div>
+        <div class="price-period">o singură plată</div>
+        <div class="price-save">Economisești €11</div>
+        <ul class="price-items">
+          <li>Totul din planul lunar</li>
+          <li>Prioritate la modificări</li>
+          <li>O lună cadou</li>
+          <li>Plătești o dată, uiți</li>
+        </ul>
+      </div>
+      <div class="price-card reveal reveal-d4">
+        <div class="price-name">6 Luni</div>
+        <div class="price-num">€99</div>
+        <div class="price-period">o singură plată</div>
+        <div class="price-save">Economisești €33</div>
+        <ul class="price-items">
+          <li>Totul din planul lunar</li>
+          <li>Modificări nelimitate</li>
+          <li>Două luni cadou</li>
+          <li>Cel mai avantajos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">06 / 08</div>
+</section>
+
+<!-- SLIDE 7 — CASE STUDY -->
+
+<section class="slide" id="s7">
+  <div class="content">
+    <p class="label reveal">Exemplu real</p>
+    <h2 class="reveal reveal-d1">Diamant Bălți —<br><em>primul nostru client</em></h2>
+    <div class="case-grid">
+      <div class="case-left reveal reveal-d2">
+        <div class="case-title">Magazin de bijuterii</div>
+        <div class="case-sub">Bălți, Moldova</div>
+        <p style="font-size:13px;color:var(--muted);font-weight:300;line-height:1.75">Salon de bijuterii fără prezență online. Clienții nu îi găseau pe Google. Concurenții aveau site-uri.</p>
+        <div class="case-quote">Acum clienții ne găsesc singuri și vin deja informați despre prețuri și colecție.</div>
+        <a href="https://magnificent-torrone-5ad802.netlify.app" target="_blank" class="case-url">
+          Vezi site-ul live →
+        </a>
+      </div>
+      <div class="case-right reveal reveal-d3">
+        <div class="case-metrics">
+          <div class="metric">
+            <div class="metric-num">24h</div>
+            <div class="metric-label">De la date la site live</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">2</div>
+            <div class="metric-label">Limbi — română și rusă</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">€22</div>
+            <div class="metric-label">Cost lunar — mai puțin decât o cină</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">∞</div>
+            <div class="metric-label">Clienți noi care te găsesc în Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 08</div>
+</section>
+
+<!-- SLIDE 8 — CTA -->
+
+<section class="slide" id="s8">
+  <div class="deco-circle"></div>
+  <div class="content">
+    <p class="label reveal">Acționează acum</p>
+    <h2 class="reveal reveal-d1">Începe <em>astăzi</em></h2>
+    <p class="sub reveal reveal-d2">Un singur client nou din site acoperă costul a 2 luni. Orice zi fără site este o zi pierdută.</p>
+    <div class="cta-box reveal reveal-d3">
+      <div class="price-name" style="margin:0">Cea mai populară alegere</div>
+      <div class="cta-price"><span>€</span>55</div>
+      <div class="cta-3mo">3 luni — <strong>o lună cadou</strong></div>
+      <div class="cta-note">sau €22/lună dacă preferi lunar</div>
+      <div class="cta-or">— sau —</div>
+      <a href="https://wa.me/37378694454" target="_blank" class="cta-offer" style="text-decoration:none!important;color:var(--dark)!important;display:inline-block">
+        <span data-i18n="cta_btn">Vreau site-ul meu →</span>
+      </a>
+      <div class="cta-note">Site-ul tău va fi gata în 24 de ore</div>
+    </div>
+  </div>
+  <div class="slide-num">08 / 08</div>
+</section>
+
+<script>
+// ── TRANSLATIONS ──
+const T = {
+  ro: {
+    wa_btn: "Scrie-ne",
+    s1_pretitle: "Propunere de colaborare",
+    s1_h1: "Site-ul care<br><em>vinde pentru tine</em>",
+    s1_sub: "Prezentare pentru proprietarii de afaceri din Chișinău",
+    s2_label: "Realitatea pieței",
+    s2_h2: "Clienții tăi te <em>caută online.</em><br>Dar nu te găsesc.",
+    s2_stat1: "din clienți caută un business online înainte de a-l vizita personal",
+    s2_stat2: "atât durează până clientul decide dacă rămâne pe site sau pleacă la concurent",
+    s2_stat3: "din afacerile mici din Moldova nu au un site propriu în 2025",
+    s3_label: "Cum funcționează",
+    s3_h2: "Site-ul tău gata<br>în <em>24 de ore</em>",
+    s3_t1: "Îmi trimiți datele", s3_d1: "Numele, adresa, telefonul, serviciile și prețurile. Opțional — logo și fotografii.", s3_time1: "5 minute",
+    s3_t2: "Eu creez site-ul", s3_d2: "Design premium, două limbi (RO + RU), formular de rezervare, WhatsApp, Google Maps.", s3_time2: "Până a doua zi",
+    s3_t3: "Ești live", s3_d3: "Primești link-ul site-ului. Clienții te găsesc în Google. Tu primești cereri noi.", s3_time3: "Imediat",
+    s4_label: "Exemplu real",
+    s4_h2: "Așa arată <em>site-ul tău</em>",
+    s4_sub: "Design premium, mobil-friendly, două limbi — gata în 24 ore",
+    s5_label: "Tot ce primești",
+    s5_h2: "Inclus în <em>fiecare plan</em>",
+    s5_f1t: "Design Premium", s5_f1d: "Site elegant, modern, care inspiră încredere. Adaptat pentru telefonul mobil.", s5_f1tag: "Impresie imediată",
+    s5_f2t: "Două Limbi", s5_f2d: "Română și rusă cu un singur click. Ajungi la toți clienții din Moldova.", s5_f2tag: "RO + RU",
+    s5_f3t: "Formular de Contact", s5_f3d: "Clienții îți trimit cereri direct de pe site. Tu primești notificări instant.", s5_f3tag: "Cereri noi",
+    s5_f4t: "WhatsApp & Social", s5_f4d: "Buton WhatsApp, Instagram, Facebook. Clientul te contactează cu un tap.", s5_f4tag: "Contact direct",
+    s5_f5t: "Suport & Modificări", s5_f5d: "Schimbi telefonul, prețul sau serviciile? Scrii un mesaj — fac în aceeași zi.", s5_f5tag: "Fără bătăi de cap",
+    s5_f6t: "Hosting Inclus", s5_f6d: "Domeniu, hosting, SSL (lacăt verde) — totul inclus. Zero costuri ascunse.", s5_f6tag: "Tot inclus",
+    s6_label: "Investiție",
+    s6_h2: "Prețuri <em>clare și fixe</em>",
+    s6_sub: "Fără surprize. Fără costuri ascunse.",
+    p1_name: "Lunar", p1_period: "/lună", p1_i1: "Site complet 1 pagină", p1_i2: "RO + RU", p1_i3: "WhatsApp & social", p1_i4: "Suport inclus",
+    p2_name: "3 Luni", p2_tag: "Cel mai ales", p2_period: "o singură plată", p2_save: "Economisești €11", p2_i1: "Totul din planul lunar", p2_i2: "Prioritate la modificări", p2_i3: "O lună cadou", p2_i4: "Plătești o dată, uiți",
+    p3_name: "6 Luni", p3_period: "o singură plată", p3_save: "Economisești €33", p3_i1: "Totul din planul lunar", p3_i2: "Modificări nelimitate", p3_i3: "Două luni cadou", p3_i4: "Cel mai avantajos",
+    s7_label: "Exemplu real",
+    s7_h2: "Diamant Bălți —<br><em>primul nostru client</em>",
+    s7_type: "Magazin de bijuterii", s7_city: "Bălți, Moldova",
+    s7_desc: "Salon de bijuterii fără prezență online. Clienții nu îi găseau pe Google. Concurenții aveau site-uri.",
+    s7_quote: "Acum clienții ne găsesc singuri și vin deja informați despre prețuri și colecție.",
+    s7_link: "Vezi site-ul live →",
+    s7_m1: "De la date la site live", s7_m2: "Limbi — română și rusă", s7_m3: "Cost lunar — mai puțin decât o cină", s7_m4: "Clienți noi care te găsesc în Google",
+    s8_label: "Acționează acum",
+    s8_h2: "Începe <em>astăzi</em>",
+    s8_sub: "Un singur client nou din site acoperă costul a 2 luni. Orice zi fără site este o zi pierdută.",
+    s8_popular: "Cea mai populară alegere",
+    s8_3mo: "3 luni — <strong>o lună cadou</strong>",
+    s8_note1: "sau €22/lună dacă preferi lunar",
+    s8_or: "— sau —",
+    cta_btn: "Vreau site-ul meu →",
+    s8_note2: "Site-ul tău va fi gata în 24 de ore",
+    scroll: "Scroll"
+  },
+  ru: {
+    wa_btn: "Написать нам",
+    s1_pretitle: "Коммерческое предложение",
+    s1_h1: "Сайт, который<br><em>продаёт за тебя</em>",
+    s1_sub: "Презентация для владельцев бизнеса в Кишинёве",
+    s2_label: "Реальность рынка",
+    s2_h2: "Твои клиенты <em>ищут тебя онлайн.</em><br>Но не находят.",
+    s2_stat1: "клиентов ищут бизнес онлайн перед тем как прийти лично",
+    s2_stat2: "секунды — столько у тебя есть чтобы удержать клиента или потерять его",
+    s2_stat3: "малого бизнеса в Молдове не имеют собственного сайта в 2025 году",
+    s3_label: "Как это работает",
+    s3_h2: "Твой сайт готов<br>за <em>24 часа</em>",
+    s3_t1: "Присылаешь данные", s3_d1: "Название, адрес, телефон, услуги и цены. По желанию — логотип и фотографии.", s3_time1: "5 минут",
+    s3_t2: "Я создаю сайт", s3_d2: "Премиум дизайн, два языка (RO + RU), форма записи, WhatsApp, Google Maps.", s3_time2: "На следующий день",
+    s3_t3: "Ты в сети", s3_d3: "Получаешь ссылку на сайт. Клиенты находят тебя в Google. Ты получаешь новые заявки.", s3_time3: "Сразу",
+    s4_label: "Живой пример",
+    s4_h2: "Вот как выглядит <em>твой сайт</em>",
+    s4_sub: "Премиум дизайн, мобильная версия, два языка — готово за 24 часа",
+    s5_label: "Всё что ты получаешь",
+    s5_h2: "Включено в <em>каждый план</em>",
+    s5_f1t: "Премиум Дизайн", s5_f1d: "Элегантный, современный сайт, внушающий доверие. Адаптирован для мобильного.", s5_f1tag: "Первое впечатление",
+    s5_f2t: "Два Языка", s5_f2d: "Румынский и русский одним кликом. Охватываешь всех клиентов Молдовы.", s5_f2tag: "RO + RU",
+    s5_f3t: "Форма Контакта", s5_f3d: "Клиенты отправляют заявки прямо с сайта. Ты получаешь мгновенные уведомления.", s5_f3tag: "Новые заявки",
+    s5_f4t: "WhatsApp & Соцсети", s5_f4d: "Кнопка WhatsApp, Instagram, Facebook. Клиент пишет одним нажатием.", s5_f4tag: "Прямой контакт",
+    s5_f5t: "Поддержка & Изменения", s5_f5d: "Меняешь телефон, цену или услуги? Пишешь сообщение — делаю в тот же день.", s5_f5tag: "Без головной боли",
+    s5_f6t: "Хостинг Включён", s5_f6d: "Домен, хостинг, SSL (зелёный замок) — всё включено. Ноль скрытых платежей.", s5_f6tag: "Всё включено",
+    s6_label: "Инвестиция",
+    s6_h2: "Цены <em>понятные и фиксированные</em>",
+    s6_sub: "Без сюрпризов. Без скрытых платежей.",
+    p1_name: "Ежемесячно", p1_period: "/месяц", p1_i1: "Полный сайт 1 страница", p1_i2: "RO + RU", p1_i3: "WhatsApp & соцсети", p1_i4: "Поддержка включена",
+    p2_name: "3 Месяца", p2_tag: "Самый популярный", p2_period: "единый платёж", p2_save: "Экономишь €11", p2_i1: "Всё из месячного плана", p2_i2: "Приоритет на изменения", p2_i3: "Один месяц в подарок", p2_i4: "Платишь раз, забываешь",
+    p3_name: "6 Месяцев", p3_period: "единый платёж", p3_save: "Экономишь €33", p3_i1: "Всё из месячного плана", p3_i2: "Неограниченные изменения", p3_i3: "Два месяца в подарок", p3_i4: "Самый выгодный",
+    s7_label: "Реальный кейс",
+    s7_h2: "Diamant Bălți —<br><em>наш первый клиент</em>",
+    s7_type: "Ювелирный магазин", s7_city: "Бэлць, Молдова",
+    s7_desc: "Ювелирный салон без онлайн-присутствия. Клиенты не находили их в Google. У конкурентов были сайты.",
+    s7_quote: "Теперь клиенты находят нас сами и приходят уже зная цены и коллекцию.",
+    s7_link: "Открыть сайт →",
+    s7_m1: "От данных до живого сайта", s7_m2: "Языка — румынский и русский", s7_m3: "Стоимость в месяц — меньше ужина", s7_m4: "Новые клиенты находят тебя в Google",
+    s8_label: "Действуй сейчас",
+    s8_h2: "Начни <em>сегодня</em>",
+    s8_sub: "Один новый клиент с сайта окупает 2 месяца. Каждый день без сайта — потерянный день.",
+    s8_popular: "Самый популярный выбор",
+    s8_3mo: "3 месяца — <strong>один месяц в подарок</strong>",
+    s8_note1: "или €22/месяц если предпочитаешь помесячно",
+    s8_or: "— или —",
+    cta_btn: "Хочу свой сайт →",
+    s8_note2: "Твой сайт будет готов через 24 часа",
+    scroll: "Листать"
+  }
+};
+
+let currentLang = 'ro';
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = T[lang];
+
+  // Update lang buttons
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+  });
+
+  // Update all i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  document.documentElement.lang = lang;
+}
+
+// Assign data-i18n to all dynamic elements
+function applyKeys() {
+  const map = [
+    ['.wa-float span', 'wa_btn'],
+    ['#s1 .pretitle', 's1_pretitle'],
+    ['#s1 h1', 's1_h1'],
+    ['#s1 .subtitle', 's1_sub'],
+    ['#s1 .scroll-hint span', 'scroll'],
+    ['#s2 .label', 's2_label'],
+    ['#s2 h2', 's2_h2'],
+    ['#s2 .stat-card:nth-child(1) .stat-text', 's2_stat1'],
+    ['#s2 .stat-card:nth-child(2) .stat-text', 's2_stat2'],
+    ['#s2 .stat-card:nth-child(3) .stat-text', 's2_stat3'],
+    ['#s3 .label', 's3_label'],
+    ['#s3 h2', 's3_h2'],
+    ['#s3 .step:nth-child(1) .step-title', 's3_t1'],
+    ['#s3 .step:nth-child(1) .step-desc', 's3_d1'],
+    ['#s3 .step:nth-child(1) .step-time', 's3_time1'],
+    ['#s3 .step:nth-child(2) .step-title', 's3_t2'],
+    ['#s3 .step:nth-child(2) .step-desc', 's3_d2'],
+    ['#s3 .step:nth-child(2) .step-time', 's3_time2'],
+    ['#s3 .step:nth-child(3) .step-title', 's3_t3'],
+    ['#s3 .step:nth-child(3) .step-desc', 's3_d3'],
+    ['#s3 .step:nth-child(3) .step-time', 's3_time3'],
+    ['#s4 .label', 's4_label'],
+    ['#s4 h2', 's4_h2'],
+    ['#s4 .sub', 's4_sub'],
+    ['#s5 .label', 's5_label'],
+    ['#s5 h2', 's5_h2'],
+    ['#s5 .feature:nth-child(1) .feature-title', 's5_f1t'],
+    ['#s5 .feature:nth-child(1) .feature-desc', 's5_f1d'],
+    ['#s5 .feature:nth-child(1) .feature-tag', 's5_f1tag'],
+    ['#s5 .feature:nth-child(2) .feature-title', 's5_f2t'],
+    ['#s5 .feature:nth-child(2) .feature-desc', 's5_f2d'],
+    ['#s5 .feature:nth-child(2) .feature-tag', 's5_f2tag'],
+    ['#s5 .feature:nth-child(3) .feature-title', 's5_f3t'],
+    ['#s5 .feature:nth-child(3) .feature-desc', 's5_f3d'],
+    ['#s5 .feature:nth-child(3) .feature-tag', 's5_f3tag'],
+    ['#s5 .feature:nth-child(4) .feature-title', 's5_f4t'],
+    ['#s5 .feature:nth-child(4) .feature-desc', 's5_f4d'],
+    ['#s5 .feature:nth-child(4) .feature-tag', 's5_f4tag'],
+    ['#s5 .feature:nth-child(5) .feature-title', 's5_f5t'],
+    ['#s5 .feature:nth-child(5) .feature-desc', 's5_f5d'],
+    ['#s5 .feature:nth-child(5) .feature-tag', 's5_f5tag'],
+    ['#s5 .feature:nth-child(6) .feature-title', 's5_f6t'],
+    ['#s5 .feature:nth-child(6) .feature-desc', 's5_f6d'],
+    ['#s5 .feature:nth-child(6) .feature-tag', 's5_f6tag'],
+    ['#s6 .label', 's6_label'],
+    ['#s6 h2', 's6_h2'],
+    ['#s6 .sub', 's6_sub'],
+    ['#s6 .price-card:nth-child(1) .price-name', 'p1_name'],
+    ['#s6 .price-card:nth-child(1) .price-period', 'p1_period'],
+    ['#s6 .price-card:nth-child(1) .price-items li:nth-child(1)', 'p1_i1'],
+    ['#s6 .price-card:nth-child(1) .price-items li:nth-child(2)', 'p1_i2'],
+    ['#s6 .price-card:nth-child(1) .price-items li:nth-child(3)', 'p1_i3'],
+    ['#s6 .price-card:nth-child(1) .price-items li:nth-child(4)', 'p1_i4'],
+    ['#s6 .price-card:nth-child(2) .price-name', 'p2_name'],
+    ['#s6 .price-card:nth-child(2) .price-tag', 'p2_tag'],
+    ['#s6 .price-card:nth-child(2) .price-period', 'p2_period'],
+    ['#s6 .price-card:nth-child(2) .price-save', 'p2_save'],
+    ['#s6 .price-card:nth-child(2) .price-items li:nth-child(1)', 'p2_i1'],
+    ['#s6 .price-card:nth-child(2) .price-items li:nth-child(2)', 'p2_i2'],
+    ['#s6 .price-card:nth-child(2) .price-items li:nth-child(3)', 'p2_i3'],
+    ['#s6 .price-card:nth-child(2) .price-items li:nth-child(4)', 'p2_i4'],
+    ['#s6 .price-card:nth-child(3) .price-name', 'p3_name'],
+    ['#s6 .price-card:nth-child(3) .price-period', 'p3_period'],
+    ['#s6 .price-card:nth-child(3) .price-save', 'p3_save'],
+    ['#s6 .price-card:nth-child(3) .price-items li:nth-child(1)', 'p3_i1'],
+    ['#s6 .price-card:nth-child(3) .price-items li:nth-child(2)', 'p3_i2'],
+    ['#s6 .price-card:nth-child(3) .price-items li:nth-child(3)', 'p3_i3'],
+    ['#s6 .price-card:nth-child(3) .price-items li:nth-child(4)', 'p3_i4'],
+    ['#s7 .label', 's7_label'],
+    ['#s7 h2', 's7_h2'],
+    ['#s7 .case-title', 's7_type'],
+    ['#s7 .case-sub', 's7_city'],
+    ['#s7 .case-left p', 's7_desc'],
+    ['#s7 .case-quote', 's7_quote'],
+    ['#s7 .case-url', 's7_link'],
+    ['#s7 .metric:nth-child(1) .metric-label', 's7_m1'],
+    ['#s7 .metric:nth-child(2) .metric-label', 's7_m2'],
+    ['#s7 .metric:nth-child(3) .metric-label', 's7_m3'],
+    ['#s7 .metric:nth-child(4) .metric-label', 's7_m4'],
+    ['#s8 .label', 's8_label'],
+    ['#s8 h2', 's8_h2'],
+    ['#s8 .sub', 's8_sub'],
+    ['#s8 .cta-box .price-name', 's8_popular'],
+    ['#s8 .cta-3mo', 's8_3mo'],
+    ['#s8 .cta-note:nth-of-type(1)', 's8_note1'],
+    ['#s8 .cta-or', 's8_or'],
+    ['#s8 .cta-offer span', 'cta_btn'],
+    ['#s8 .cta-note:nth-of-type(2)', 's8_note2'],
+  ];
+
+  map.forEach(([sel, key]) => {
+    const el = document.querySelector(sel);
+    if (el) el.setAttribute('data-i18n', key);
+  });
+}
+
+// Slides & dots
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.nav-dot');
+
+function scrollTo(i) {
+  slides[i].scrollIntoView({ behavior: 'smooth' });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = Array.from(slides).indexOf(e.target);
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[i]) dots[i].classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(s => observer.observe(s));
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Init
+applyKeys();
+setLang('ro');
+</script>
+
+</body>
+</html>
